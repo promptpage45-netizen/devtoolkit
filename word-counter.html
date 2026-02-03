@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online word counter. Count words, characters, sentences, and paragraphs instantly. Perfect for essays, articles, and social media.">
+    <meta name="keywords" content="word counter, character count, word count online, text counter, word counter tool">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/word-counter.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Word Counter
+        </div>
+
+        <div class="tool-header">
+            <h1>Word Counter</h1>
+            <p>Count words, characters, sentences, and paragraphs</p>
+        </div>
+
+        <div class="input-section" style="max-width: 800px; margin: 0 auto 30px;">
+            <div class="section-header">
+                <h3>Enter Your Text</h3>
+                <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+            </div>
+            <textarea id="text" placeholder="Paste or type your text here..." style="min-height: 200px;"></textarea>
+        </div>
+
+        <div class="stats" style="max-width: 800px; margin: 0 auto;">
+            <div class="stat">
+                <div class="stat-value" id="words">0</div>
+                <div class="stat-label">Words</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="chars">0</div>
+                <div class="stat-label">Characters</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="charsNoSpace">0</div>
+                <div class="stat-label">No Spaces</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="sentences">0</div>
+                <div class="stat-label">Sentences</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="paragraphs">0</div>
+                <div class="stat-label">Paragraphs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="readingTime">0 min</div>
+                <div class="stat-label">Reading Time</div>
+            </div>
+        </div>
+
+        <div class="ad-container" style="max-width: 800px; margin: 40px auto;"></div>
+
+        <section class="content-section" style="max-width: 800px; margin: 0 auto;">
+            <h2>Why Use a Word Counter?</h2>
+            <p>Whether you're writing an essay, article, blog post, or social media content, knowing your word count is essential.</p>
+            
+            <h3>Common Word Count Requirements</h3>
+            <ul>
+                <li><strong>Twitter/X:</strong> 280 characters</li>
+                <li><strong>Instagram Captions:</strong> 2,200 characters</li>
+                <li><strong>Facebook Posts:</strong> 63,206 characters</li>
+                <li><strong>Blog Posts:</strong> 1,500-2,500 words (optimal for SEO)</li>
+                <li><strong>Essays:</strong> Varies by assignment (500, 1000, 2000 words)</li>
+                <li><strong>Abstract:</strong> 150-250 words</li>
+                <li><strong>Resume:</strong> 400-800 words</li>
+            </ul>
+
+            <h2>Features</h2>
+            <ul>
+                <li>✅ Real-time word count as you type</li>
+                <li>✅ Character count with and without spaces</li>
+                <li>✅ Sentence count</li>
+                <li>✅ Paragraph count</li>
+                <li>✅ Estimated reading time</li>
+                <li>✅ Works offline</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const text = document.getElementById('text');
+        const wordsEl = document.getElementById('words');
+        const charsEl = document.getElementById('chars');
+        const charsNoSpaceEl = document.getElementById('charsNoSpace');
+        const sentencesEl = document.getElementById('sentences');
+        const paragraphsEl = document.getElementById('paragraphs');
+        const readingTimeEl = document.getElementById('readingTime');
+
+        function count() {
+            const content = text.value;
+            
+            // Words
+            const words = content.trim() === '' ? 0 : content.trim().split(/\s+/).length;
+            wordsEl.textContent = words.toLocaleString();
+            
+            // Characters
+            charsEl.textContent = content.length.toLocaleString();
+            charsNoSpaceEl.textContent = content.replace(/\s/g, '').length.toLocaleString();
+            
+            // Sentences (rough estimate)
+            const sentences = content.trim() === '' ? 0 : content.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            sentencesEl.textContent = sentences.toLocaleString();
+            
+            // Paragraphs
+            const paragraphs = content.trim() === '' ? 0 : content.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+            paragraphsEl.textContent = paragraphs.toLocaleString();
+            
+            // Reading time (avg 200 words per minute)
+            const readingTime = Math.ceil(words / 200);
+            readingTimeEl.textContent = words === 0 ? '0 min' : (readingTime < 1 ? '< 1 min' : readingTime + ' min');
+        }
+
+        function clearText() {
+            text.value = '';
+            count();
+        }
+
+        text.addEventListener('input', count);
+        count();
+    </script>
+</body>
+</html>

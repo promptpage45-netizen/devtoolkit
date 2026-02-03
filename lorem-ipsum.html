@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free Lorem Ipsum generator online. Generate placeholder text for your designs, mockups, and wireframes instantly.">
+    <meta name="keywords" content="lorem ipsum generator, placeholder text, dummy text, lorem ipsum, text generator">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/lorem-ipsum.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Lorem Ipsum Generator
+        </div>
+
+        <div class="tool-header">
+            <h1>Lorem Ipsum Generator</h1>
+            <p>Generate placeholder text for your designs and mockups</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto 20px;">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; background: var(--bg-card); padding: 20px; border-radius: var(--radius);">
+                <div class="option-group">
+                    <label>Type:</label>
+                    <select id="type">
+                        <option value="paragraphs">Paragraphs</option>
+                        <option value="words">Words</option>
+                        <option value="sentences">Sentences</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>Count:</label>
+                    <input type="number" id="count" value="3" min="1" max="100">
+                </div>
+                <div class="option-group">
+                    <label><input type="checkbox" id="html" checked> With HTML tags</label>
+                </div>
+                <button class="btn btn-primary" onclick="generate()">Generate</button>
+            </div>
+        </div>
+
+        <div class="output-section" style="max-width: 800px; margin: 0 auto 30px;">
+            <div class="section-header">
+                <h3>Generated Text</h3>
+                <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+            </div>
+            <textarea id="output" readonly placeholder="Lorem ipsum text will appear here..." style="min-height: 300px; font-family: serif; line-height: 1.8;"></textarea>
+        </div>
+
+        <div class="ad-container" style="max-width: 800px; margin: 0 auto;"></div>
+
+        <section class="content-section" style="max-width: 800px; margin: 40px auto;">
+            <h2>What is Lorem Ipsum?</h2>
+            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. It has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+            <h2>Why Use Lorem Ipsum?</h2>
+            <ul>
+                <li><strong>Neutral content:</strong> Won't distract from design evaluation</li>
+                <li><strong>Realistic distribution:</strong> Looks like real text</li>
+                <li><strong>Industry standard:</strong> Clients and designers understand it</li>
+                <li><strong>Varied length:</strong> Test different text volumes</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const words = [
+            'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit',
+            'sed', 'do', 'eiusmod', 'tempor', 'incididunt', 'ut', 'labore', 'et', 'dolore',
+            'magna', 'aliqua', 'enim', 'ad', 'minim', 'veniam', 'quis', 'nostrud',
+            'exercitation', 'ullamco', 'laboris', 'nisi', 'aliquip', 'ex', 'ea', 'commodo',
+            'consequat', 'duis', 'aute', 'irure', 'in', 'reprehenderit', 'voluptate',
+            'velit', 'esse', 'cillum', 'fugiat', 'nulla', 'pariatur', 'excepteur', 'sint',
+            'occaecat', 'cupidatat', 'non', 'proident', 'sunt', 'culpa', 'qui', 'officia',
+            'deserunt', 'mollit', 'anim', 'id', 'est', 'laborum'
+        ];
+
+        const output = document.getElementById('output');
+
+        function randomWord() {
+            return words[Math.floor(Math.random() * words.length)];
+        }
+
+        function generateSentence() {
+            const length = Math.floor(Math.random() * 10) + 5;
+            let sentence = '';
+            for (let i = 0; i < length; i++) {
+                sentence += randomWord() + ' ';
+            }
+            return sentence.trim() + '.';
+        }
+
+        function generateParagraph() {
+            const length = Math.floor(Math.random() * 5) + 3;
+            let paragraph = '';
+            for (let i = 0; i < length; i++) {
+                paragraph += generateSentence() + ' ';
+            }
+            return paragraph.trim();
+        }
+
+        function generate() {
+            const type = document.getElementById('type').value;
+            const count = parseInt(document.getElementById('count').value);
+            const withHtml = document.getElementById('html').checked;
+            let result = '';
+
+            if (type === 'paragraphs') {
+                for (let i = 0; i < count; i++) {
+                    if (withHtml) {
+                        result += '<p>' + generateParagraph() + '</p>\n\n';
+                    } else {
+                        result += generateParagraph() + '\n\n';
+                    }
+                }
+            } else if (type === 'sentences') {
+                for (let i = 0; i < count; i++) {
+                    result += generateSentence() + ' ';
+                }
+            } else if (type === 'words') {
+                for (let i = 0; i < count; i++) {
+                    result += randomWord() + ' ';
+                }
+            }
+
+            output.value = result.trim();
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+        }
+
+        // Generate on load
+        generate();
+    </script>
+</body>
+</html>

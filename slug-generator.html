@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slug Generator - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online slug generator. Convert text to URL-friendly SEO slugs instantly. Perfect for blog posts and page URLs.">
+    <meta name="keywords" content="slug generator, url slug, seo slug, permalink generator">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/slug-generator.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Slug Generator
+        </div>
+
+        <div class="tool-header">
+            <h1>Slug Generator</h1>
+            <p>Convert text to URL-friendly SEO slugs</p>
+        </div>
+
+        <div class="input-section" style="max-width: 800px; margin: 0 auto 20px;">
+            <div class="section-header">
+                <h3>Title or Text</h3>
+                <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+            </div>
+            <textarea id="input" placeholder="Enter your blog post title or text..." style="min-height: 80px;"></textarea>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto 20px;">
+            <div class="options" style="background: var(--bg-card); padding: 20px; border-radius: var(--radius);">
+                <div class="option-group">
+                    <label>Separator:</label>
+                    <select id="separator">
+                        <option value="-">hyphen (-)</option>
+                        <option value="_">underscore (_)</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label><input type="checkbox" id="lowercase" checked> lowercase</label>
+                </div>
+                <div class="option-group">
+                    <label><input type="checkbox" id="removeStopWords"> Remove stop words</label>
+                </div>
+                <button class="btn btn-primary" onclick="generateSlug()">Generate Slug</button>
+            </div>
+        </div>
+
+        <div class="output-section" style="max-width: 800px; margin: 0 auto 30px;">
+            <div class="section-header">
+                <h3>URL Slug</h3>
+                <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+            </div>
+            <input type="text" id="output" readonly style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 16px; color: var(--text); font-family: monospace; font-size: 16px;" placeholder="your-url-slug-will-appear-here">
+            <div style="margin-top: 16px; padding: 16px; background: rgba(99, 102, 241, 0.1); border-radius: 8px;">
+                <span style="color: var(--text-muted);">Preview: </span>
+                <span style="color: var(--text);">https://yoursite.com/</span><span id="preview" style="color: var(--primary); font-weight: 600;">...</span>
+            </div>
+        </div>
+
+        <div class="ad-container" style="max-width: 800px; margin: 0 auto;"></div>
+
+        <section class="content-section" style="max-width: 800px; margin: 40px auto;">
+            <h2>What is a URL Slug?</h2>
+            <p>A URL slug is the part of a URL that identifies a specific page. It comes after the domain name and should describe the page content.</p>
+            <h2>SEO Best Practices</h2>
+            <ul>
+                <li>Keep it short and descriptive</li>
+                <li>Use hyphens (-) instead of underscores</li>
+                <li>Include target keywords</li>
+                <li>Remove stop words (a, an, the, of, etc.)</li>
+                <li>All lowercase</li>
+                <li>Avoid special characters</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const stopWords = ['a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by'];
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const preview = document.getElementById('preview');
+
+        function generateSlug() {
+            let text = input.value;
+            const separator = document.getElementById('separator').value;
+            const lowercase = document.getElementById('lowercase').checked;
+            const removeStop = document.getElementById('removeStopWords').checked;
+
+            // Remove special characters, keep only alphanumeric and spaces
+            text = text.replace(/[^a-zA-Z0-9\s]/g, '');
+            
+            if (lowercase) {
+                text = text.toLowerCase();
+            }
+            
+            let words = text.trim().split(/\s+/);
+            
+            if (removeStop) {
+                words = words.filter(word => !stopWords.includes(word.toLowerCase()));
+            }
+            
+            const slug = words.join(separator);
+            output.value = slug;
+            preview.textContent = slug;
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+        }
+
+        function clearAll() {
+            input.value = '';
+            output.value = '';
+            preview.textContent = '...';
+        }
+
+        // Auto-generate on input
+        input.addEventListener('input', generateSlug);
+    </script>
+</body>
+</html>

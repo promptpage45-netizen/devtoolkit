@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online case converter. Convert text to uppercase, lowercase, title case, camelCase, snake_case, and more.">
+    <meta name="keywords" content="case converter, uppercase, lowercase, title case, camelCase, snake_case, convert case">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/case-converter.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Case Converter
+        </div>
+
+        <div class="tool-header">
+            <h1>Case Converter</h1>
+            <p>Convert text between uppercase, lowercase, title case, and more</p>
+        </div>
+
+        <div class="input-section" style="max-width: 800px; margin: 0 auto 20px;">
+            <div class="section-header">
+                <h3>Input Text</h3>
+                <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+            </div>
+            <textarea id="input" placeholder="Enter text to convert..." style="min-height: 150px;"></textarea>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto 20px;">
+            <div class="btn-group" style="flex-wrap: wrap; justify-content: center;">
+                <button class="btn btn-primary" onclick="toUpper()">UPPERCASE</button>
+                <button class="btn btn-primary" onclick="toLower()">lowercase</button>
+                <button class="btn btn-primary" onclick="toTitle()">Title Case</button>
+                <button class="btn btn-primary" onclick="toSentence()">Sentence case</button>
+                <button class="btn btn-primary" onclick="toCamel()">camelCase</button>
+                <button class="btn btn-primary" onclick="toSnake()">snake_case</button>
+                <button class="btn btn-primary" onclick="toKebab()">kebab-case</button>
+                <button class="btn btn-primary" onclick="toPascal()">PascalCase</button>
+            </div>
+        </div>
+
+        <div class="output-section" style="max-width: 800px; margin: 0 auto 30px;">
+            <div class="section-header">
+                <h3>Result</h3>
+                <button class="btn btn-secondary" onclick="copyOutput()">Copy Result</button>
+            </div>
+            <textarea id="output" readonly placeholder="Converted text will appear here..." style="min-height: 150px;"></textarea>
+        </div>
+
+        <div class="ad-container" style="max-width: 800px; margin: 0 auto;"></div>
+
+        <section class="content-section" style="max-width: 800px; margin: 40px auto;">
+            <h2>Case Types Explained</h2>
+            <table style="width:100%; color:#94a3b8; margin: 20px 0;">
+                <tr style="color:#f1f5f9;"><td><strong>Type</strong></td><td><strong>Input</strong></td><td><strong>Output</strong></td><td><strong>Use Case</strong></td></tr>
+                <tr><td>Uppercase</td><td>hello world</td><td>HELLO WORLD</td><td>Headlines, shouting</td></tr>
+                <tr><td>Lowercase</td><td>HELLO WORLD</td><td>hello world</td><td>Normalization</td></tr>
+                <tr><td>Title Case</td><td>hello world</td><td>Hello World</td><td>Headings, titles</td></tr>
+                <tr><td>Sentence case</td><td>HELLO WORLD</td><td>Hello world</td><td>Sentences</td></tr>
+                <tr><td>camelCase</td><td>hello world</td><td>helloWorld</td><td>JavaScript variables</td></tr>
+                <tr><td>snake_case</td><td>Hello World</td><td>hello_world</td><td>Python, databases</td></tr>
+                <tr><td>kebab-case</td><td>Hello World</td><td>hello-world</td><td>URLs, CSS</td></tr>
+                <tr><td>PascalCase</td><td>hello world</td><td>HelloWorld</td><td>Class names</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+
+        function toUpper() {
+            output.value = input.value.toUpperCase();
+        }
+
+        function toLower() {
+            output.value = input.value.toLowerCase();
+        }
+
+        function toTitle() {
+            output.value = input.value.toLowerCase().replace(/(?:^|\s)\w/g, function(match) {
+                return match.toUpperCase();
+            });
+        }
+
+        function toSentence() {
+            output.value = input.value.toLowerCase().replace(/(^")|(\.\s+\w)/g, function(match) {
+                return match.toUpperCase();
+            });
+        }
+
+        function toCamel() {
+            output.value = input.value.replace(/(?:^\w|[A-Z]|\b\w)/g, function(word, index) {
+                return index === 0 ? word.toLowerCase() : word.toUpperCase();
+            }).replace(/[\s-_]+/g, '');
+        }
+
+        function toSnake() {
+            output.value = input.value.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`)
+                .replace(/[\s-]+/g, '_')
+                .replace(/^_/, '');
+        }
+
+        function toKebab() {
+            output.value = input.value.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+                .replace(/[\s_]+/g, '-')
+                .replace(/^-/, '');
+        }
+
+        function toPascal() {
+            output.value = input.value.replace(/(?:^\w|[A-Z]|\b\w)/g, function(word) {
+                return word.toUpperCase();
+            }).replace(/[\s-_]+/g, '');
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+        }
+
+        function clearText() {
+            input.value = '';
+            output.value = '';
+        }
+    </script>
+</body>
+</html>

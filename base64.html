@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Encoder & Decoder - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online Base64 encoder and decoder. Convert text to Base64 or decode Base64 to plain text instantly. No signup, works offline.">
+    <meta name="keywords" content="base64 encoder, base64 decoder, base64 encode, base64 decode, convert to base64, base64 online">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/base64.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Base64 Encoder/Decoder
+        </div>
+
+        <div class="tool-header">
+            <h1>Base64 Encoder & Decoder</h1>
+            <p>Encode text to Base64 or decode Base64 to plain text</p>
+        </div>
+
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="section-header">
+                    <h3>Input</h3>
+                    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                </div>
+                <textarea id="input" placeholder="Enter text to encode or Base64 to decode..."></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h3>Output</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="encode()">Encode →</button>
+                        <button class="btn btn-primary" onclick="decode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+                <div id="status"></div>
+            </div>
+        </div>
+
+        <div class="ad-container"></div>
+
+        <section class="content-section">
+            <h2>What is Base64 Encoding?</h2>
+            <p>Base64 is a binary-to-text encoding scheme that represents binary data in an ASCII string format. It's commonly used when you need to encode binary data that needs to be stored or transferred over media that only deals with text.</p>
+
+            <h2>Common Uses of Base64</h2>
+            <ul>
+                <li><strong>Email attachments:</strong> MIME encoding uses Base64 to encode binary attachments</li>
+                <li><strong>Data URIs:</strong> Embedding images directly in HTML/CSS</li>
+                <li><strong>API authentication:</strong> HTTP Basic Authentication uses Base64</li>
+                <li><strong>Storing binary data:</strong> In JSON, XML, or databases that only support text</li>
+                <li><strong>URL encoding:</strong> Passing binary data in URL parameters</li>
+            </ul>
+
+            <h2>How to Use</h2>
+            <p><strong>To Encode:</strong> Enter plain text in the input field and click "Encode →". The Base64-encoded result appears in the output.</p>
+            <p><strong>To Decode:</strong> Paste Base64-encoded text in the input field and click "← Decode". The decoded plain text appears in the output.</p>
+
+            <h2>Features</h2>
+            <ul>
+                <li>✅ Instant encoding and decoding</li>
+                <li>✅ Supports Unicode characters (UTF-8)</li>
+                <li>✅ Works entirely in your browser</li>
+                <li>✅ No data sent to servers</li>
+                <li>✅ Free and unlimited</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const status = document.getElementById('status');
+
+        function encode() {
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(input.value)));
+                output.value = encoded;
+                showStatus('✓ Encoded successfully', 'success');
+            } catch (e) {
+                showStatus('✗ Encoding error: ' + e.message, 'error');
+            }
+        }
+
+        function decode() {
+            try {
+                const decoded = decodeURIComponent(escape(atob(input.value.trim())));
+                output.value = decoded;
+                showStatus('✓ Decoded successfully', 'success');
+            } catch (e) {
+                showStatus('✗ Invalid Base64 string', 'error');
+            }
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+            showStatus('✓ Copied to clipboard', 'success');
+        }
+
+        function clearAll() {
+            input.value = '';
+            output.value = '';
+            status.innerHTML = '';
+        }
+
+        function showStatus(message, type) {
+            status.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>

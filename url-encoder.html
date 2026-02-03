@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Encoder & Decoder - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online URL encoder and decoder. Encode special characters for URLs or decode URL-encoded strings instantly.">
+    <meta name="keywords" content="url encoder, url decoder, url encode, url decode, percent encoding, url escape">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/url-encoder.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>URL Encoder/Decoder
+        </div>
+
+        <div class="tool-header">
+            <h1>URL Encoder & Decoder</h1>
+            <p>Encode special characters for URLs or decode percent-encoded strings</p>
+        </div>
+
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="section-header">
+                    <h3>Input</h3>
+                    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                </div>
+                <textarea id="input" placeholder="Enter text to encode or URL-encoded text to decode..."></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h3>Output</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="encode()">Encode →</button>
+                        <button class="btn btn-primary" onclick="decode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+                <div id="status"></div>
+            </div>
+        </div>
+
+        <div class="ad-container"></div>
+
+        <section class="content-section">
+            <h2>What is URL Encoding?</h2>
+            <p>URL encoding, also known as percent-encoding, is a mechanism for encoding information in a Uniform Resource Identifier (URI). It converts special characters into a format that can be transmitted over the internet using ASCII characters.</p>
+
+            <h2>Common Encodings</h2>
+            <table style="width:100%; color:#94a3b8; margin-bottom:16px;">
+                <tr><td><strong>Character</strong></td><td><strong>Encoded</strong></td><td><strong>Character</strong></td><td><strong>Encoded</strong></td></tr>
+                <tr><td>Space</td><td>%20 or +</td><td>&</td><td>%26</td></tr>
+                <tr><td>=</td><td>%3D</td><td>?</td><td>%3F</td></tr>
+                <tr><td>/</td><td>%2F</td><td>@</td><td>%40</td></tr>
+                <tr><td>#</td><td>%23</td><td>$</td><td>%24</td></tr>
+            </table>
+
+            <h2>When to Use URL Encoding</h2>
+            <ul>
+                <li><strong>Query parameters:</strong> Special characters in URL parameters</li>
+                <li><strong>Form submissions:</strong> application/x-www-form-urlencoded</li>
+                <li><strong>File names:</strong> Special characters in downloadable file names</li>
+                <li><strong>API requests:</strong> Safe transmission of data</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const status = document.getElementById('status');
+
+        function encode() {
+            output.value = encodeURIComponent(input.value);
+            showStatus('✓ Encoded successfully', 'success');
+        }
+
+        function decode() {
+            try {
+                output.value = decodeURIComponent(input.value);
+                showStatus('✓ Decoded successfully', 'success');
+            } catch (e) {
+                showStatus('✗ Invalid URL encoding', 'error');
+            }
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+            showStatus('✓ Copied to clipboard', 'success');
+        }
+
+        function clearAll() {
+            input.value = '';
+            output.value = '';
+            status.innerHTML = '';
+        }
+
+        function showStatus(message, type) {
+            status.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>

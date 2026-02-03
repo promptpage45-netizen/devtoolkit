@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter & Validator - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online JSON formatter and validator. Beautify, minify, and validate JSON data instantly. No signup required, works offline.">
+    <meta name="keywords" content="json formatter, json validator, json beautifier, json minifier, format json online, validate json">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/json-formatter.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+                <a href="#how-to">How to Use</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>JSON Formatter
+        </div>
+
+        <div class="tool-header">
+            <h1>JSON Formatter & Validator</h1>
+            <p>Beautify, minify, and validate your JSON data instantly</p>
+        </div>
+
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="section-header">
+                    <h3>Input JSON</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="loadSample()">Sample</button>
+                        <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+                    </div>
+                </div>
+                <textarea id="input" placeholder='Paste your JSON here...
+
+Example:
+{"name":"John","age":30,"city":"New York"}'></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h3>Output</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="formatJSON()">Format</button>
+                        <button class="btn btn-secondary" onclick="minifyJSON()">Minify</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="Formatted JSON will appear here..."></textarea>
+                <div id="status"></div>
+            </div>
+        </div>
+
+        <!-- Ad placement -->
+        <div class="ad-container">
+            <!-- AdSense code here -->
+        </div>
+
+        <!-- SEO Content -->
+        <section id="how-to" class="content-section">
+            <h2>How to Use the JSON Formatter</h2>
+            <p>Our free online JSON formatter helps you format, beautify, and validate JSON data in seconds. Here's how to use it:</p>
+            
+            <h3>Step 1: Paste Your JSON</h3>
+            <p>Copy your JSON data and paste it into the input field on the left. You can paste minified JSON, unformatted JSON, or JSON with errors.</p>
+            
+            <h3>Step 2: Click Format or Minify</h3>
+            <p><strong>Format:</strong> Adds proper indentation and line breaks to make your JSON readable.<br>
+            <strong>Minify:</strong> Removes all whitespace to create the smallest possible JSON string.</p>
+            
+            <h3>Step 3: Copy the Result</h3>
+            <p>Click the Copy button to copy the formatted JSON to your clipboard.</p>
+
+            <h2>What is JSON?</h2>
+            <p>JSON (JavaScript Object Notation) is a lightweight data interchange format. It's easy for humans to read and write, and easy for machines to parse and generate. JSON is used extensively in web APIs, configuration files, and data storage.</p>
+
+            <h2>Why Format JSON?</h2>
+            <ul>
+                <li><strong>Readability:</strong> Properly formatted JSON is much easier to read and understand</li>
+                <li><strong>Debugging:</strong> Find errors quickly when JSON is properly indented</li>
+                <li><strong>Validation:</strong> Our tool validates your JSON and shows any syntax errors</li>
+                <li><strong>Documentation:</strong> Formatted JSON is better for documentation and sharing</li>
+            </ul>
+
+            <h2>Features</h2>
+            <ul>
+                <li>✅ Instant formatting with proper indentation</li>
+                <li>✅ JSON validation with error messages</li>
+                <li>✅ Minification for production use</li>
+                <li>✅ Works entirely in your browser (no server uploads)</li>
+                <li>✅ No signup required, completely free</li>
+                <li>✅ Works offline once loaded</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const status = document.getElementById('status');
+
+        function formatJSON() {
+            try {
+                const parsed = JSON.parse(input.value);
+                output.value = JSON.stringify(parsed, null, 2);
+                showStatus('✓ Valid JSON - Formatted successfully', 'success');
+            } catch (e) {
+                output.value = '';
+                showStatus('✗ Invalid JSON: ' + e.message, 'error');
+            }
+        }
+
+        function minifyJSON() {
+            try {
+                const parsed = JSON.parse(input.value);
+                output.value = JSON.stringify(parsed);
+                showStatus('✓ Valid JSON - Minified successfully', 'success');
+            } catch (e) {
+                output.value = '';
+                showStatus('✗ Invalid JSON: ' + e.message, 'error');
+            }
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+            showStatus('✓ Copied to clipboard', 'success');
+        }
+
+        function clearInput() {
+            input.value = '';
+            output.value = '';
+            status.innerHTML = '';
+        }
+
+        function loadSample() {
+            input.value = '{"name":"John Doe","age":30,"email":"john@example.com","address":{"street":"123 Main St","city":"New York","zip":"10001"},"hobbies":["reading","gaming","coding"],"active":true}';
+            formatJSON();
+        }
+
+        function showStatus(message, type) {
+            status.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        // Auto-format on paste
+        input.addEventListener('paste', () => {
+            setTimeout(formatJSON, 100);
+        });
+    </script>
+</body>
+</html>
