@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown to HTML Converter - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online Markdown to HTML converter. Convert Markdown syntax to clean HTML instantly. No signup required.">
+    <meta name="keywords" content="markdown to html, md to html, convert markdown, markdown converter">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/markdown-html.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>Markdown to HTML
+        </div>
+
+        <div class="tool-header">
+            <h1>Markdown to HTML Converter</h1>
+            <p>Convert Markdown syntax to clean HTML instantly</p>
+        </div>
+
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="section-header">
+                    <h3>Markdown Input</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="loadSample()">Sample</button>
+                        <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                    </div>
+                </div>
+                <textarea id="input" placeholder="# Heading
+
+## Subheading
+
+This is **bold** and *italic* text.
+
+- List item 1
+- List item 2
+- List item 3
+
+[Link text](https://example.com)"></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h3>HTML Output</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="convert()">Convert →</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="HTML output will appear here..."></textarea>
+                <div id="status"></div>
+            </div>
+        </div>
+
+        <div class="ad-container"></div>
+
+        <section class="content-section">
+            <h2>Markdown Syntax Reference</h2>
+            <table style="width:100%; color:#94a3b8; margin: 20px 0;">
+                <tr style="color:#f1f5f9;"><td><strong>Markdown</strong></td><td><strong>Result</strong></td></tr>
+                <tr><td># Heading 1</td><td>&lt;h1&gt;Heading 1&lt;/h1&gt;</td></tr>
+                <tr><td>## Heading 2</td><td>&lt;h2&gt;Heading 2&lt;/h2&gt;</td></tr>
+                <tr><td>**bold**</td><td>&lt;strong&gt;bold&lt;/strong&gt;</td></tr>
+                <tr><td>*italic*</td><td>&lt;em&gt;italic&lt;/em&gt;</td></tr>
+                <tr><td>`code`</td><td>&lt;code&gt;code&lt;/code&gt;</td></tr>
+                <tr><td>[Link](url)</td><td>&lt;a href="url"&gt;Link&lt;/a&gt;</td></tr>
+                <tr><td>![Alt](image.jpg)</td><td>&lt;img src="image.jpg" alt="Alt"&gt;</td></tr>
+                <tr><td>- item</td><td>&lt;ul&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ul&gt;</td></tr>
+                <tr><td>1. item</td><td>&lt;ol&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ol&gt;</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const status = document.getElementById('status');
+
+        function convert() {
+            let md = input.value;
+            
+            // Convert headers
+            md = md.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            md = md.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            md = md.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+            
+            // Convert bold and italic
+            md = md.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+            md = md.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            md = md.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            md = md.replace(/_(.*?)_/g, '<em>$1</em>');
+            
+            // Convert code
+            md = md.replace(/`([^`]+)`/g, '<code>$1</code>');
+            
+            // Convert links
+            md = md.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+            
+            // Convert images
+            md = md.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+            
+            // Convert unordered lists
+            md = md.replace(/^\- (.+)$/gim, '<li>$1</li>');
+            md = md.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
+            
+            // Convert ordered lists (basic)
+            md = md.replace(/^\d+\. (.+)$/gim, '<li>$1</li>');
+            
+            // Convert blockquotes
+            md = md.replace(/^> (.+)$/gim, '<blockquote>$1</blockquote>');
+            
+            // Convert line breaks
+            md = md.replace(/\n/gim, '<br>');
+            
+            output.value = md;
+            showStatus('✓ Converted successfully', 'success');
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+            showStatus('✓ Copied to clipboard', 'success');
+        }
+
+        function loadSample() {
+            input.value = `# Sample Markdown
+
+## Introduction
+
+This is a **paragraph** with some *italic* and **bold** text.
+
+## Features
+
+- Bullet point 1
+- Bullet point 2
+- Bullet point 3
+
+## Code Example
+
+Use \`console.log()\` for debugging.
+
+## Links
+
+Visit [DevToolKit](https://devtoolkit.vercel.app) for more tools.`;
+            convert();
+        }
+
+        function clearAll() {
+            input.value = '';
+            output.value = '';
+            status.innerHTML = '';
+        }
+
+        function showStatus(message, type) {
+            status.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        // Auto-convert on input
+        input.addEventListener('input', () => setTimeout(convert, 500));
+    </script>
+</body>
+</html>

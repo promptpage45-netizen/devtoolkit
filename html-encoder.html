@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Entity Encoder/Decoder - Free Online Tool | DevToolKit</title>
+    <meta name="description" content="Free online HTML entity encoder and decoder. Convert special characters to HTML entities and vice versa effortlessly.">
+    <meta name="keywords" content="html encoder, html decoder, html entities, encode html, decode html">
+    <link rel="canonical" href="https://devtoolkit.vercel.app/html-encoder.html">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛠️ DevToolKit</a>
+            <div class="nav-links">
+                <a href="/">All Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container tool-page">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span>›</span>HTML Encoder/Decoder
+        </div>
+
+        <div class="tool-header">
+            <h1>HTML Entity Encoder & Decoder</h1>
+            <p>Convert special characters to and from HTML entities</p>
+        </div>
+
+        <div class="tool-container">
+            <div class="input-section">
+                <div class="section-header">
+                    <h3>Input</h3>
+                    <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                </div>
+                <textarea id="input" placeholder="Enter text or HTML entities to convert..."></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h3>Output</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="encode()">Encode →</button>
+                        <button class="btn btn-primary" onclick="decode()">← Decode</button>
+                        <button class="btn btn-secondary" onclick="copyOutput()">Copy</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="Converted HTML will appear here..."></textarea>
+                <div id="status"></div>
+            </div>
+        </div>
+
+        <div class="ad-container"></div>
+
+        <section class="content-section">
+            <h2>Common HTML Entities</h2>
+            <table style="width:100%; color:#94a3b8; margin: 20px 0;">
+                <tr style="color:#f1f5f9;"><td><strong>Character</strong></td><td><strong>Entity Name</strong></td><td><strong>Entity Number</strong></td></tr>
+                <tr><td>&amp;</td><td>&amp;amp;</td><td>&amp;#38;</td></tr>
+                <tr><td>&lt;</td><td>&amp;lt;</td><td>&amp;#60;</td></tr>
+                <tr><td>&gt;</td><td>&amp;gt;</td><td>&amp;#62;</td></tr>
+                <tr><td>"</td><td>&amp;quot;</td><td>&amp;#34;</td></tr>
+                <tr><td>'</td><td>&amp;#39;</td><td>&amp;apos;</td></tr>
+                <tr><td> </td><td>&amp;nbsp;</td><td>&amp;#160;</td></tr>
+                <tr><td>©</td><td>&amp;copy;</td><td>&amp;#169;</td></tr>
+                <tr><td>®</td><td>&amp;reg;</td><td>&amp;#174;</td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevToolKit. Free developer tools.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const input = document.getElementById('input');
+        const output = document.getElementById('output');
+        const status = document.getElementById('status');
+
+        function encode() {
+            const div = document.createElement('div');
+            div.textContent = input.value;
+            output.value = div.innerHTML;
+            showStatus('✓ Encoded successfully', 'success');
+        }
+
+        function decode() {
+            const div = document.createElement('div');
+            div.innerHTML = input.value;
+            output.value = div.textContent;
+            showStatus('✓ Decoded successfully', 'success');
+        }
+
+        function copyOutput() {
+            output.select();
+            document.execCommand('copy');
+            showStatus('✓ Copied to clipboard', 'success');
+        }
+
+        function clearAll() {
+            input.value = '';
+            output.value = '';
+            status.innerHTML = '';
+        }
+
+        function showStatus(message, type) {
+            status.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>
